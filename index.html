@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Lucky SIM Fun App</title> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"> <style> * { margin: 0; padding: 0; box-sizing: border-box; }
+text
+    body {
+        font-family: 'Nunito', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a1c4fd 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        color: #333;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 500px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 30px;
+        width: 100%;
+        padding-top: 10px;
+    }
+
+    h1 {
+        font-family: 'Comic Neue', cursive;
+        font-size: 2.8rem;
+        color: #ff4e7f;
+        text-shadow: 3px 3px 0 #ffdd59;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+        color: #5a5a5a;
+        font-weight: 700;
+    }
+
+    .emoji-header {
+        font-size: 2rem;
+        margin-top: 5px;
+    }
+
+    .main-card {
+        background-color: rgba(255, 255, 255, 0.95);
+        border-radius: 25px;
+        padding: 30px;
+        width: 100%;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        border: 8px solid #ffdd59;
+        position: relative;
+        margin-bottom: 30px;
+        min-height: 350px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transition: transform 0.3s ease;
+    }
+
+    .main-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-icon {
+        font-size: 3rem;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .content-text {
+        font-size: 1.8rem;
+        line-height: 1.5;
+        text-align: center;
+        color: #2d3436;
+        font-weight: 700;
+        margin-bottom: 20px;
+        transition: opacity 0.5s ease;
+    }
+
+    .content-type {
+        display: inline-block;
+        background: #74b9ff;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 900;
+        letter-spacing: 1px;
+        align-self: center;
+        margin-top: 10px;
+    }
+
+    .buttons-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        border: none;
+        border-radius: 50px;
+        padding: 20px 40px;
+        font-size: 1.5rem;
+        font-weight: 900;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Comic Neue', cursive;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        width: 100%;
+        max-width: 350px;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+        background: linear-gradient(90deg, #ff7675, #fd79a8);
+        color: white;
+        letter-spacing: 1px;
+    }
+
+    .btn-primary:hover, .btn-primary:active {
+        background: linear-gradient(90deg, #fd79a8, #ff7675);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary:active {
+        transform: translateY(1px);
+    }
+
+    .btn-secondary {
+        background: linear-gradient(90deg, #00cec9, #00b894);
+        color: white;
+        padding: 15px 30px;
+        font-size: 1.2rem;
+    }
+
+    .btn-secondary:hover, .btn-secondary:active {
+        background: linear-gradient(90deg, #00b894, #00cec9);
+        transform: translateY(-3px);
+    }
+
+    .btn-secondary:active {
+        transform: translateY(1px);
+    }
+
+    .btn-icon {
+        font-size: 1.5rem;
+    }
+
+    footer {
+        margin-top: 30px;
+        text-align: center;
+        color: #5a5a5a;
+        font-size: 0.9rem;
+        padding: 20px;
+        width: 100%;
+    }
+
+    .fun-emoji {
+        font-size: 2rem;
+        margin: 5px;
+    }
+
+    /* Animation classes */
+    .fade-out {
+        opacity: 0;
+    }
+
+    .fade-in {
+        opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+        h1 {
+            font-size: 2.2rem;
+        }
+        .main-card {
+            padding: 25px;
+            min-height: 300px;
+        }
+        .content-text {
+            font-size: 1.5rem;
+        }
+        .btn {
+            padding: 18px 30px;
+            font-size: 1.3rem;
+        }
+    }
+
+    @media (max-width: 400px) {
+        h1 {
+            font-size: 1.8rem;
+        }
+        .main-card {
+            padding: 20px;
+        }
+        .content-text {
+            font-size: 1.3rem;
+        }
+    }
+</style>
+</head> <body> <div class="container"> <header> <h1>Lucky SIM Fun App</h1> <div class="subtitle">Your daily dose of laughs & fortunes!</div> <div class="emoji-header"> <span>🎭</span> <span>🎉</span> <span>😄</span> </div> </header>
+text
+    <main>
+        <div class="main-card">
+            <div class="card-icon" id="cardIcon">😄</div>
+            <div class="content-text" id="contentText">Loading your lucky fortune...</div>
+            <div class="content-type" id="contentType">Fortune</div>
+        </div>
+
+        <div class="buttons-container">
+            <button class="btn btn-primary" id="newContentBtn">
+                <i class="fas fa-dice btn-icon"></i> Get Another Fun Surprise!
+            </button>
+            <button class="btn btn-secondary" id="shareBtn">
+                <i class="fas fa-share-alt btn-icon"></i> Share This Fun
+            </button>
+        </div>
+    </main>
+
+    <footer>
+        <p>Made with <span class="fun-emoji">❤️</span> for fun moments!</p>
+        <p>Open daily for a new laugh or fortune.</p>
+        <div class="fun-emoji">
+            <span>📱</span>
+            <span>🎁</span>
+            <span>😂</span>
+            <span>✨</span>
+        </div>
+    </footer>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Content database
+        const funContents = [
+            { type: 'Joke', text: 'Why don’t scientists trust atoms? Because they make up everything!', icon: '🤓' },
+            { type: 'Fortune', text: 'Today, a smile is your passport to wonderful encounters.', icon: '😊' },
+            { type: 'Fact', text: 'Octopuses have three hearts. Two pump blood to the gills, and one pumps it to the rest of the body.', icon: '🐙' },
+            { type: 'Joke', text: 'What do you call fake spaghetti? An impasta!', icon: '🍝' },
+            { type: 'Fortune', text: 'Your creativity will solve a problem you’ve been puzzling over this week.', icon: '💡' },
+            { type: 'Fact', text: 'Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still perfectly good to eat.', icon: '🍯' },
+            { type: 'Joke', text: 'Why did the scarecrow win an award? He was outstanding in his field!', icon: '🌾' },
+            { type: 'Fortune', text: 'Good news will come to you by text message. (Maybe even this app!)', icon: '📱' },
+            { type: 'Fact', text: 'A group of flamingos is called a "flamboyance."', icon: '🦩' },
+            { type: 'Joke', text: 'What do you call a bear with no teeth? A gummy bear!', icon: '🐻' },
+            { type: 'Fortune', text: 'The fortune you seek is in another cookie. Just kidding, it’s right here!', icon: '🍪' },
+            { type: 'Fact', text: 'Butterflies taste with their feet.', icon: '🦋' },
+            { type: 'Joke', text: 'Why don’t eggs tell jokes? They’d crack each other up!', icon: '🥚' },
+            { type: 'Fortune', text: 'You will soon receive a compliment that will make you blush.', icon: '😊' },
+            { type: 'Fact', text: 'A day on Venus is longer than a year on Venus.', icon: '🪐' },
+            { type: 'Joke', text: 'What do you call a dinosaur that is sleeping? A dino-snore!', icon: '🦖' },
+            { type: 'Fortune', text: 'Your present plans are going to succeed. Keep pushing forward!', icon: '🎯' },
+            { type: 'Fact', text: 'Bananas are berries, but strawberries aren’t.', icon: '🍌' },
+            { type: 'Joke', text: 'Why couldn’t the bicycle stand up by itself? It was two tired!', icon: '🚲' },
+            { type: 'Fortune', text: 'A thrilling time is in your immediate future. Get ready for fun!', icon: '🎢' }
+        ];
+
+        // DOM elements
+        const contentText = document.getElementById('contentText');
+        const contentType = document.getElementById('contentType');
+        const cardIcon = document.getElementById('cardIcon');
+        const newContentBtn = document.getElementById('newContentBtn');
+        const shareBtn = document.getElementById('shareBtn');
+
+        let lastIndex = -1;
+
+        // Function to get a random content different from the last one
+        function getRandomContent() {
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * funContents.length);
+            } while (newIndex === lastIndex && funContents.length > 1);
+            
+            lastIndex = newIndex;
+            return funContents[newIndex];
+        }
+
+        // Function to update the display with animation
+        function updateContent() {
+            // Fade out
+            contentText.classList.add('fade-out');
+            
+            setTimeout(() => {
+                const content = getRandomContent();
+                contentText.textContent = content.text;
+                contentType.textContent = content.type;
+                cardIcon.textContent = content.icon;
+                
+                // Fade in
+                contentText.classList.remove('fade-out');
+            }, 300);
+        }
+
+        // Function to simulate sharing
+        function simulateShare() {
+            const currentContent = funContents[lastIndex];
+            const shareText = `Check out this ${currentContent.type.toLowerCase()} from Lucky SIM Fun App: "${currentContent.text}" ${currentContent.icon}`;
+            
+            // For WebView/Android, we can use a prompt or alert to simulate sharing
+            // In a real app, this would trigger the native share dialog
+            alert(`Sharing simulated!\n\nShare this text:\n\n${shareText}\n\n(On a real device, this would open your social apps!)`);
+            
+            // Optional: If WebView has interface to Android, you could call:
+            // Android.shareContent(shareText);
+        }
+
+        // Event listeners
+        newContentBtn.addEventListener('click', function() {
+            // Add a quick "click" effect
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+            
+            updateContent();
+        });
+
+        shareBtn.addEventListener('click', simulateShare);
+
+        // Load initial content
+        updateContent();
+
+        // Add some interactivity to the card
+        const mainCard = document.querySelector('.main-card');
+        mainCard.addEventListener('click', function() {
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+    });
+</script>
+</body> </html>
